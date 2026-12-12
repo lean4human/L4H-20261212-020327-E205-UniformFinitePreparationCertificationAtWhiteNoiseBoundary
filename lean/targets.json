@@ -24,6 +24,30 @@
           "value": "统一证书若存在，就可用一个固定的有限制备与测量情境，识别每个白噪声族从经典到非经典的确切边界。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero retained signal gives the trace-weighted trivial POVM and one gives the original POVM. Soundness includes both endpoints and every classical member. A strict violation is required precisely as an obligation at each nonclassical member.",
+        "correspondence": {
+          "conclusion": "One finite preparation family and one real linear bound per original measurement apply throughout the white-noise family. Every noncontextual table obeys the bound and every nonclassical member has Born probabilities that strictly violate it.",
+          "correspondence": "The target uses arbitrary discrete summable ontic weights, the single-measurement and deterministic-preparation specialization of the paper’s model. It expresses Born probabilities by the real part of the trace and writes the inequality as an upper bound on a real linear functional.",
+          "definitions": "Definitions One through Three and Equations One through Six give Born statistics, all-state classicality and the operational identities. Equation Twenty-One specifies trace-weighted mixing with the identity.",
+          "hypotheses": "There is a positive finite complex Hilbert dimension and a positive finite outcome count. The original effects are positive semidefinite, sum to the identity and lack a common model on all density matrices.",
+          "reviewer": "site-review-ENQL3ursqGy_tQCDvDPG31iOGormjWvOOdhukSDQcgs",
+          "scope": "The open generalization concerns the exact boundary property of Example Four. It allows mixed or pure preparations and uses the effect identities of the actual noisy member. The symmetric examples and the neighboring pointwise conjecture have their own scopes.",
+          "source_statement": "Page ten, Section Four dot Three, asks immediately after Example Four whether cases with exact finite-preparation boundary detection are generic. The target formalizes that question as availability of the Example Four property for every nonclassical finite-outcome quantum measurement."
+        },
+        "dependencies": "The Lean target imports Mathlib and defines the table model, classicality, Born rule and noisy effects in place. Definitions One through Three, Equation Twenty-One and Example Four specify the source interpretation. The upstream pointwise theorem serves as related credit.",
+        "domains": "The dimension, outcome count and finite preparation count are natural numbers. States and effects are complex matrices. Noise, weights, the bound and model probabilities are real. Ontic states are indexed by an arbitrary discrete type.",
+        "evidence": {
+          "audit_sha256": "7af7420e520a07bb3bb9bee270fe73285544630a60387f80fde538ab89b40a45",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c6d3f49b7a789fd2b7b85fcfd3c53bb56a9a9ca0c701ecedec95163a940c3393"
+        },
+        "nonvacuity": "Example Four supplies nonclassical starting measurements. A one-ontic-state model using the normalized effect traces supplies a noncontextual table at each noise level. At full signal, the strict violation and soundness together force a genuinely separating certificate.",
+        "preparer": "site-publication-d9c534df61a55613256e4a9261efa15d155195ab",
+        "reviewer": "site-review-ENQL3ursqGy_tQCDvDPG31iOGormjWvOOdhukSDQcgs",
+        "source_sha256": "d76c284406572243b0efd05eb15b92dfae70c04a021740ce3151c49320d7279f",
+        "target_digest": "e26f660002b7fdba7c0cf3f63d99eeb0cc80874ae0313defc1304062cd720407"
+      },
       "source": {
         "authors": [
           "Yujie Zhang",
@@ -36,7 +60,7 @@
         "revision": "d9c534df61a55613256e4a9261efa15d155195ab",
         "sha256": "d76c284406572243b0efd05eb15b92dfae70c04a021740ce3151c49320d7279f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e26f660002b7fdba7c0cf3f63d99eeb0cc80874ae0313defc1304062cd720407"
     }
   }
