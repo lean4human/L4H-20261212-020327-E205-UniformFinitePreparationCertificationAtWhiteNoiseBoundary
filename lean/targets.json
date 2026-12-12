@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-020327-E205-UniformFinitePreparationCertificationAtWhiteNoiseBoundary",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each nonclassical finite-outcome POVM $M=(M_b)_{b=1}^{m}$ on $\\mathbb C^d$, does there exist a single finite family of density matrices $\\rho_1,\\ldots,\\rho_n$, with real coefficients $w_{ab}$ and a real bound $c$, such that the same preparations and inequality work for the entire white-noise family\n$$\nM_b^{(\\eta)}=\\eta M_b+(1-\\eta)\\frac{\\operatorname{Tr}(M_b)}{d}I,\\qquad 0\\leq\\eta\\leq1?\n$$\nFor every $\\eta$ in this interval, the inequality $\\sum_{a,b}w_{ab}p_{ab}\\leq c$ must hold for every noncontextual table for the chosen preparations and the effects of $M^{(\\eta)}$. Whenever $M^{(\\eta)}$ is nonclassical, its Born table $p_{ab}^{(\\eta)}=\\operatorname{Re}\\operatorname{Tr}(\\rho_a M_b^{(\\eta)})$ must strictly violate that inequality. The preparations, coefficients and bound may depend on $M$ and must work arbitrarily close to its classical boundary.",
+          "title": "Uniform finite-preparation certification at the white-noise boundary",
+          "value": "A uniform certificate would locate the exact transition to classicality along each white-noise family using a fixed finite prepare-and-measure scenario."
+        },
+        "zh": {
+          "statement": "对 $\\mathbb C^d$ 上任意非经典的有限结果正算符值测度 $M=(M_b)_{b=1}^{m}$，是否存在一组固定的有限密度矩阵 $\\rho_1,\\ldots,\\rho_n$、一组实系数 $w_{ab}$ 和一个实数界 $c$，使同一组制备和同一条不等式适用于整个白噪声族\n$$\nM_b^{(\\eta)}=\\eta M_b+(1-\\eta)\\frac{\\operatorname{Tr}(M_b)}{d}I,\\qquad 0\\leq\\eta\\leq1?\n$$\n对区间内每个 $\\eta$，选定制备与 $M^{(\\eta)}$ 的效应所对应的每个非情境概率表都须满足 $\\sum_{a,b}w_{ab}p_{ab}\\leq c$。只要 $M^{(\\eta)}$ 非经典，其玻恩概率表 $p_{ab}^{(\\eta)}=\\operatorname{Re}\\operatorname{Tr}(\\rho_a M_b^{(\\eta)})$ 就须严格违反该不等式。制备、系数和界可以依赖 $M$，并须涵盖任意逼近其经典性边界的非经典测量。",
+          "title": "白噪声边界的统一有限制备认证",
+          "value": "统一证书若存在，就可用一个固定的有限制备与测量情境，识别每个白噪声族从经典到非经典的确切边界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yujie Zhang",
+          "Yìlè Yı̄ng",
+          "David Schmid"
+        ],
+        "locator": "Printed and PDF page ten, Section Four dot Three, Example Four and the paragraph immediately before Conjecture One.",
+        "path": "README.md",
+        "prior_credit": "Zhang, Yīng and Schmid exhibit five rotated preparations and one inequality for the full nonclassical portion of the pentagonal family in Example Four. They report numerical checks with pure preparations for the symmetric planar and Platonic solid measurements. The same authors give the operator characterization of classicality and the semidefinite program for the white-noise threshold. Trureturing proves Conjecture One on finite certification for each individual measurement.",
+        "revision": "d9c534df61a55613256e4a9261efa15d155195ab",
+        "sha256": "d76c284406572243b0efd05eb15b92dfae70c04a021740ce3151c49320d7279f"
+      },
+      "state": "preparing",
+      "target_digest": "e26f660002b7fdba7c0cf3f63d99eeb0cc80874ae0313defc1304062cd720407"
+    }
+  }
 }
