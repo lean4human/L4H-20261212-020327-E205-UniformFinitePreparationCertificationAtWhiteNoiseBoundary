@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A one-dimensional or one-outcome measurement is allowed at the domain stage and is subject to the separate nonclassicality premise.",
+      "clause": "finite-quantum-domain",
+      "conclusion": "The quantified certificate applies in each positive finite dimension and for each positive finite outcome count.",
+      "definitions": "The operator type is the square complex matrix algebra with both indices drawn from the dimension.",
+      "dependencies": "The matrix and finite-index types are supplied by Mathlib and match the finite-dimensional Born formulation.",
+      "hypotheses": "The positive dimension supports normalized trace, and a positive outcome count permits a normalized measurement.",
+      "nonvacuity": "Example Four lies in dimension two with five outcomes, and satisfies both domain guard conditions.",
+      "quantifiers": "Every dimension and outcome count is universally quantified, with positivity imposed on both.",
+      "scope_and_credit": "Page six uses the Hilbert-space dimension in the trace-noise term, and page ten specifies finite outcomes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero effects are permitted, and every real effect relation they induce enters the table definition.",
+      "clause": "povm-hypotheses",
+      "conclusion": "The certificate obligation is for a genuine nonclassical positive operator-valued measurement.",
+      "definitions": "Each effect is a positive semidefinite complex matrix and their finite sum equals the identity matrix.",
+      "dependencies": "Mathlib positive semidefiniteness and the finite matrix sum express the source’s quantum measurement model.",
+      "hypotheses": "Both operator conditions are checked before the nonclassicality premise and the existence of the certificate.",
+      "nonvacuity": "The five normalized positive effects in Example Four give an instance of the stated measurement hypotheses.",
+      "quantifiers": "The target ranges over every effect family, with positive semidefiniteness quantified over its outcomes.",
+      "scope_and_credit": "Section Four specializes the general framework to a single POVM, with Equation Twenty-One preserving POVM normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both pure and mixed density matrices are included. Example Four supplies pure preparations.",
+      "clause": "density-preparations",
+      "conclusion": "Each proposed preparation models a physical normalized quantum state and gives a real Born entry.",
+      "definitions": "Positivity and unit trace define a density matrix. The real trace of its product with an effect gives its Born probability.",
+      "dependencies": "The target uses Mathlib matrix positivity, matrix multiplication, trace and the complex real-part operation.",
+      "hypotheses": "The state and effect matrices share the same finite complex operator space and its usual trace.",
+      "nonvacuity": "Positive dimension supplies a unit-trace identity multiple, so the set of density matrices is inhabited.",
+      "quantifiers": "The density predicate is used for every finite witness preparation and for every state in the classicality test.",
+      "scope_and_credit": "Page three uses normalized states and the Born rule, and page ten gives the rotated pure states as an example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finite ontic types are allowed. For arbitrary discrete types the sum is governed by summability.",
+      "clause": "discrete-model-and-table",
+      "conclusion": "HasSum enforces the required discrete sum of products for every preparation and outcome pair.",
+      "definitions": "Preparation distributions and response vectors are nonnegative and normalized, and their products sum to each table entry.",
+      "dependencies": "The sum in Equation Three is realized by HasSum. The restrictions on the assignments come from Definition One.",
+      "hypotheses": "The table model uses the indexed preparations and the given effects, together with the two families of operational identities.",
+      "nonvacuity": "Taking a single ontic state with normalized effect traces gives a table model for every POVM and any chosen density family.",
+      "quantifiers": "One ontic type and one pair of assignments serve all preparations and outcomes simultaneously.",
+      "scope_and_credit": "Zhang, Yı̄ng and Schmid give the operational model in Definition One. The target specializes it to one measurement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The white-noise endpoint at zero can create additional effect identities, all of which enter the same effect test.",
+      "clause": "operational-identities",
+      "conclusion": "At each ontic state, the corresponding real sum of weights or responses vanishes whenever the operator sum vanishes.",
+      "definitions": "Finite sums of complex scalar multiples encode linear identities of matrices using real coefficients.",
+      "dependencies": "Equations Four and Five distinguish the operator identities from the ontological identities implied by them.",
+      "hypotheses": "Both implication antecedents require a zero matrix sum for the actual preparations or the actual effects.",
+      "nonvacuity": "For a one-state model the preparation relations follow by the trace of a unit-trace combination and the response relations by linearity of trace.",
+      "quantifiers": "Each ontic state must respect every real effect relation and every finitely supported real preparation relation.",
+      "scope_and_credit": "Definition One imposes both kinds of identities as part of the source notion of theory-independent explainability.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The fully noisy measurement has a common one-state model. The original measurement is nonclassical by premise.",
+      "clause": "all-state-classicality",
+      "conclusion": "A failure of the all-state model triggers the required finite certificate at full signal and wherever it persists under noise.",
+      "definitions": "Classicality is the table-model predicate evaluated on the all-state Born table. Nonclassicality is its negation.",
+      "dependencies": "The all-state subtype uses the local density predicate and the table uses the local Born probability definition.",
+      "hypotheses": "The original effect family must be nonclassical, and the strict violation uses the same definition for each noisy family member.",
+      "nonvacuity": "Definition Two’s global model can fail for finite-dimensional POVMs, as the pentagonal case in Example Four demonstrates.",
+      "quantifiers": "The preparation index ranges over all density matrices in the fixed dimension, and the model is chosen once.",
+      "scope_and_credit": "Page three, Definition Two, states the all-state quantifier. Page four explains why a noncontextuality violation witnesses its failure.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same finite family and bound must work at full signal and arbitrarily close to the classical boundary.",
+      "clause": "common-finite-certificate",
+      "conclusion": "All noise levels use the same preparation set and the same affine bound on the linearly weighted table entries.",
+      "definitions": "A natural preparation count indexes the density matrices and the rows of the fixed real coefficient table.",
+      "dependencies": "Equations Thirty-Six and Thirty-Seven exhibit fixed preparations and a fixed operational inequality in Example Four.",
+      "hypotheses": "The selected family depends on the original nonclassical POVM, and every chosen preparation has the density property.",
+      "nonvacuity": "An empty family cannot separate any table at full signal because both its noncontextual and Born weighted sums would be zero.",
+      "quantifiers": "The original POVM is fixed before choosing the finite family, weights and bound, which precede the universal noise quantifier.",
+      "scope_and_credit": "The paragraph after Example Four asks whether this exact-boundary phenomenon generalizes, before stating the separately numbered Conjecture One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the effect equals its normalized trace times the identity. At one the effect is unchanged.",
+      "clause": "trace-matched-white-noise",
+      "conclusion": "Each noisy family member is evaluated with exactly the effects obtained by the source’s white-noise formula.",
+      "definitions": "The noisy effect is the original effect weighted by retained signal and its trace divided by dimension times the identity weighted by noise.",
+      "dependencies": "Equation Twenty-One gives this trace-weighted white-noise family, with the transition parameter described on page six.",
+      "hypotheses": "Positive dimension makes the normalized trace well defined, and both terms of the mixture use the same operator type.",
+      "nonvacuity": "The normalized effect traces are nonnegative and sum to one, so the noise endpoint is a valid POVM.",
+      "quantifiers": "The parameter ranges over the whole closed real unit interval and is the same for each outcome.",
+      "scope_and_credit": "The formula describes the Section Four noise model and is the family used for the Example Four boundary question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Soundness holds at the boundary and at both endpoints. Reversing the signs converts the source’s lower-bound convention to an upper bound.",
+      "clause": "soundness-on-all-tables",
+      "conclusion": "The weighted sum is at most the real bound, with equality permitted for any noncontextual table.",
+      "definitions": "The witness is the finite double sum that pairs the fixed real coefficient table with the candidate probability table.",
+      "dependencies": "Definition One imposes statistical reproduction and both kinds of operational identities. Equation Thirty-Seven illustrates inequality soundness.",
+      "hypotheses": "The chosen preparations and actual noisy effects determine which candidate tables are noncontextual.",
+      "nonvacuity": "The one-ontic-state trace model supplies a candidate noncontextual table at every level of the white-noise mixture.",
+      "quantifiers": "For every noise level, every real table admitting the fixed-scenario model must obey the same bound.",
+      "scope_and_credit": "Section Four dot Three uses a theory-independent inequality on operational probabilities, with Example Four using one fixed inequality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At full signal, the original nonclassicality premise forces strict violation. A classical member has a Born table covered by soundness.",
+      "clause": "strict-born-violation",
+      "conclusion": "The weighted Born sum exceeds the fixed bound. Together with soundness this excludes a model for the selected finite experiment.",
+      "definitions": "The Born table is obtained from the real trace of each preparation multiplied by the corresponding noisy effect.",
+      "dependencies": "The Born rule agrees with Equation One and Example Four, which uses cyclicity of trace to list the effect first.",
+      "hypotheses": "The strict inequality is conditioned on the absence of a common model over all states for that noisy POVM.",
+      "nonvacuity": "Example Four finds a violation for every retained-signal value strictly above the pentagonal classical threshold.",
+      "quantifiers": "For each level, nonclassicality of its own noisy measurement implies a strict Born-table violation.",
+      "scope_and_credit": "Page ten supplies strict violation on the whole nonclassical part of the pentagonal family and leaves the general case as a question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c6d3f49b7a789fd2b7b85fcfd3c53bb56a9a9ca0c701ecedec95163a940c3393",
+  "repository": "lean4human/L4H-20261212-020327-E205-UniformFinitePreparationCertificationAtWhiteNoiseBoundary",
+  "reviewer_operation": "site-review-ENQL3ursqGy_tQCDvDPG31iOGormjWvOOdhukSDQcgs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The exact-boundary example and the adjacent question on page ten identify the uniform scope. Definitions One through Three supply the Born table and the two kinds of operational identities. Equation Twenty-One fixes the noise model. The clauses cover the finite quantum domain, POVM and density conditions, a single noncontextual model, all-state classicality, the common finite certificate before the noise quantifier, soundness for every modeled table and strict violation for every nonclassical family member. Example Four supplies the fixed inequality pattern. Conjecture One gives the distinct per-measurement scope.",
+  "source_digest": "d76c284406572243b0efd05eb15b92dfae70c04a021740ce3151c49320d7279f",
+  "target_id": "proposition"
+}
