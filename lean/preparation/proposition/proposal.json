@@ -1,0 +1,131 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The dimension $d$ and outcome count $m$ are positive integers.",
+      "id": "finite-quantum-domain",
+      "lean_fragment": "  ∀ d m : ℕ, 0 < d → 0 < m →\n    let Operator := Matrix (Fin d) (Fin d) ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The effects satisfy $M_b\\succeq 0$ and $\\sum_b M_b=I$.",
+      "id": "povm-hypotheses",
+      "lean_fragment": "    ∀ M : Fin m → Operator,\n      (∀ b, Matrix.PosSemidef (M b)) → (∑ b, M b) = 1 → ¬ isClassical M →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each density matrix satisfies $\\rho\\succeq 0$ and $\\operatorname{Tr}(\\rho)=1$.",
+      "id": "density-preparations",
+      "lean_fragment": "    let isDensity : Operator → Prop := fun ρ =>\n      Matrix.PosSemidef ρ ∧ Matrix.trace ρ = 1\n    let born : Operator → Operator → ℝ := fun ρ E =>\n      (Matrix.trace (ρ * E)).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The weights have summable total one for each preparation, the responses sum to one over outcomes for each ontic state, and $p_{ab}=\\sum_{\\lambda\\in\\Lambda}\\mu_{a\\lambda}\\xi_{\\lambda b}$.",
+      "id": "discrete-model-and-table",
+      "lean_fragment": "    let noncontextualTable := fun (ι : Type) (ρ : ι → Operator)\n        (E : Fin m → Operator) (p : ι → Fin m → ℝ) =>\n      ∃ (Λ : Type) (μ : ι → Λ → ℝ) (ξ : Λ → Fin m → ℝ),\n        (∀ a l, 0 ≤ μ a l) ∧\n        (∀ a, HasSum (μ a) 1) ∧\n        (∀ l, (∀ b, 0 ≤ ξ l b) ∧ (∑ b, ξ l b) = 1 ∧\n          ∀ β : Fin m → ℝ,\n            (∑ b, (β b : ℂ) • E b) = 0 → (∑ b, β b * ξ l b) = 0) ∧\n        (∀ l (s : Finset ι) (α : ι → ℝ),\n          (∑ a ∈ s, (α a : ℂ) • ρ a) = 0 → (∑ a ∈ s, α a * μ a l) = 0) ∧\n        ∀ a b, HasSum (fun l => ξ l b * μ a l) (p a b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every ontic state $\\lambda$, the model respects every real preparation identity $\\sum_a\\alpha_a\\rho_a=0$ with finite support and every real effect identity $\\sum_b\\beta_b E_b=0$. This means $\\sum_a\\alpha_a\\mu_{a\\lambda}=0$ and $\\sum_b\\beta_b\\xi_{\\lambda b}=0$, respectively.",
+      "id": "operational-identities",
+      "lean_fragment": "        (∀ l, (∀ b, 0 ≤ ξ l b) ∧ (∑ b, ξ l b) = 1 ∧\n          ∀ β : Fin m → ℝ,\n            (∑ b, (β b : ℂ) • E b) = 0 → (∑ b, β b * ξ l b) = 0) ∧\n        (∀ l (s : Finset ι) (α : ι → ℝ),\n          (∑ a ∈ s, (α a : ℂ) • ρ a) = 0 → (∑ a ∈ s, α a * μ a l) = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A measurement is classical when a single such model reproduces its Born table with all density matrices as the preparation family. A measurement is nonclassical when no such model exists.",
+      "id": "all-state-classicality",
+      "lean_fragment": "    let isClassical : (Fin m → Operator) → Prop := fun E =>\n      noncontextualTable {ρ : Operator // isDensity ρ}\n        (fun ρ => ρ.val) E (fun ρ b => born ρ.val (E b))\n    ∀ M : Fin m → Operator,\n      (∀ b, Matrix.PosSemidef (M b)) → (∑ b, M b) = 1 → ¬ isClassical M →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does there exist a single finite family of density matrices $\\rho_1,\\ldots,\\rho_n$, with real coefficients $w_{ab}$ and a real bound $c$, such that the same preparations and inequality work for the entire white-noise family",
+      "id": "common-finite-certificate",
+      "lean_fragment": "      ∃ (n : ℕ) (ρ : Fin n → Operator) (w : Fin n → Fin m → ℝ) (c : ℝ),\n        (∀ a, isDensity (ρ a)) ∧\n        ∀ η : ℝ, 0 ≤ η → η ≤ 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nM_b^{(\\eta)}=\\eta M_b+(1-\\eta)\\frac{\\operatorname{Tr}(M_b)}{d}I,\\qquad 0\\leq\\eta\\leq1?\n$$",
+      "id": "trace-matched-white-noise",
+      "lean_fragment": "        ∀ η : ℝ, 0 ≤ η → η ≤ 1 →\n          let noisy : Fin m → Operator := fun b =>\n            (η : ℂ) • M b +\n              ((1 - (η : ℂ)) * (Matrix.trace (M b) / (d : ℂ))) • (1 : Operator)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $\\eta$ in this interval, the inequality $\\sum_{a,b}w_{ab}p_{ab}\\leq c$ must hold for every noncontextual table for the chosen preparations and the effects of $M^{(\\eta)}$.",
+      "id": "soundness-on-all-tables",
+      "lean_fragment": "          (∀ p : Fin n → Fin m → ℝ, noncontextualTable (Fin n) ρ noisy p →\n            (∑ a, ∑ b, w a b * p a b) ≤ c) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Whenever $M^{(\\eta)}$ is nonclassical, its Born table $p_{ab}^{(\\eta)}=\\operatorname{Re}\\operatorname{Tr}(\\rho_a M_b^{(\\eta)})$ must strictly violate that inequality.",
+      "id": "strict-born-violation",
+      "lean_fragment": "          (¬ isClassical noisy → c < ∑ a, ∑ b, w a b * born (ρ a) (noisy b))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d9c534df61a55613256e4a9261efa15d155195ab",
+  "reading": {
+    "en": {
+      "contribution": "The target chooses a finite family of density matrices, real witness weights, and a real bound once for each nonclassical measurement. It requires a valid noncontextual inequality at every noise level and strict violation by the Born probabilities whenever the noisy measurement is nonclassical.",
+      "credit": "Yujie Zhang, Yìlè Yı̄ng and David Schmid pose the generalization in the paragraph after Example Four and before Conjecture One. They exhibit the rotated pentagonal preparations and credit the linear-programming method of Schmid, Spekkens and Wolfe. Trureturing’s registered result settles the adjacent pointwise conjecture.",
+      "motivation": "A pointwise finite certificate may change as the noise level changes. The authors ask whether their pentagonal construction generalizes to a fixed finite experiment that can locate the exact transition to classicality throughout a measurement’s white-noise family.",
+      "statement": "For each nonclassical finite-outcome POVM $M=(M_b)_{b=1}^{m}$ on $\\mathbb C^d$, does there exist a single finite family of density matrices $\\rho_1,\\ldots,\\rho_n$, with real coefficients $w_{ab}$ and a real bound $c$, such that the same preparations and inequality work for the entire white-noise family\n$$\nM_b^{(\\eta)}=\\eta M_b+(1-\\eta)\\frac{\\operatorname{Tr}(M_b)}{d}I,\\qquad 0\\leq\\eta\\leq1?\n$$\nFor every $\\eta$ in this interval, the inequality $\\sum_{a,b}w_{ab}p_{ab}\\leq c$ must hold for every noncontextual table for the chosen preparations and the effects of $M^{(\\eta)}$. Whenever $M^{(\\eta)}$ is nonclassical, its Born table $p_{ab}^{(\\eta)}=\\operatorname{Re}\\operatorname{Tr}(\\rho_a M_b^{(\\eta)})$ must strictly violate that inequality. The preparations, coefficients and bound may depend on $M$ and must work arbitrarily close to its classical boundary.",
+      "title": "Uniform finite-preparation certification at the white-noise boundary"
+    },
+    "zh": {
+      "contribution": "冻结命题要求对每个非经典测量一次选定有限个密度矩阵、实数见证系数和一个实数界。该不等式须在所有噪声水平对非情境表成立，且每个非经典成员的玻恩概率表须严格违反它。",
+      "credit": "Yujie Zhang、Yìlè Yı̄ng 与 David Schmid 在例四之后、猜想一之前提出推广问题。他们给出旋转后的五边形制备，并注明所用线性规划方法来自 Schmid、Spekkens 与 Wolfe。Trureturing 的已登记结论解决相邻的逐个测量猜想。",
+      "motivation": "逐个测量的有限制备证书可以随噪声水平改变。原作者追问五边形例子能否推广，使固定的有限实验能够定位每个白噪声测量族的确切经典性边界。",
+      "statement": "对 $\\mathbb C^d$ 上任意非经典的有限结果正算符值测度 $M=(M_b)_{b=1}^{m}$，是否存在一组固定的有限密度矩阵 $\\rho_1,\\ldots,\\rho_n$、一组实系数 $w_{ab}$ 和一个实数界 $c$，使同一组制备和同一条不等式适用于整个白噪声族\n$$\nM_b^{(\\eta)}=\\eta M_b+(1-\\eta)\\frac{\\operatorname{Tr}(M_b)}{d}I,\\qquad 0\\leq\\eta\\leq1?\n$$\n对区间内每个 $\\eta$，选定制备与 $M^{(\\eta)}$ 的效应所对应的每个非情境概率表都须满足 $\\sum_{a,b}w_{ab}p_{ab}\\leq c$。只要 $M^{(\\eta)}$ 非经典，其玻恩概率表 $p_{ab}^{(\\eta)}=\\operatorname{Re}\\operatorname{Tr}(\\rho_a M_b^{(\\eta)})$ 就须严格违反该不等式。制备、系数和界可以依赖 $M$，并须涵盖任意逼近其经典性边界的非经典测量。",
+      "title": "白噪声边界的统一有限制备认证"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-020327-E205-UniformFinitePreparationCertificationAtWhiteNoiseBoundary",
+  "review_scope": {
+    "boundary_cases": "Zero retained signal gives the trace-weighted trivial POVM and one gives the original POVM. Soundness includes both endpoints and every classical member. A strict violation is required precisely as an obligation at each nonclassical member.",
+    "correspondence": {
+      "conclusion": "One finite preparation family and one real linear bound per original measurement apply throughout the white-noise family. Every noncontextual table obeys the bound and every nonclassical member has Born probabilities that strictly violate it.",
+      "correspondence": "The target uses arbitrary discrete summable ontic weights, the single-measurement and deterministic-preparation specialization of the paper’s model. It expresses Born probabilities by the real part of the trace and writes the inequality as an upper bound on a real linear functional.",
+      "definitions": "Definitions One through Three and Equations One through Six give Born statistics, all-state classicality and the operational identities. Equation Twenty-One specifies trace-weighted mixing with the identity.",
+      "hypotheses": "There is a positive finite complex Hilbert dimension and a positive finite outcome count. The original effects are positive semidefinite, sum to the identity and lack a common model on all density matrices.",
+      "reviewer": "site-review-ENQL3ursqGy_tQCDvDPG31iOGormjWvOOdhukSDQcgs",
+      "scope": "The open generalization concerns the exact boundary property of Example Four. It allows mixed or pure preparations and uses the effect identities of the actual noisy member. The symmetric examples and the neighboring pointwise conjecture have their own scopes.",
+      "source_statement": "Page ten, Section Four dot Three, asks immediately after Example Four whether cases with exact finite-preparation boundary detection are generic. The target formalizes that question as availability of the Example Four property for every nonclassical finite-outcome quantum measurement."
+    },
+    "dependencies": "The Lean target imports Mathlib and defines the table model, classicality, Born rule and noisy effects in place. Definitions One through Three, Equation Twenty-One and Example Four specify the source interpretation. The upstream pointwise theorem serves as related credit.",
+    "domains": "The dimension, outcome count and finite preparation count are natural numbers. States and effects are complex matrices. Noise, weights, the bound and model probabilities are real. Ontic states are indexed by an arbitrary discrete type.",
+    "nonvacuity": "Example Four supplies nonclassical starting measurements. A one-ontic-state model using the normalized effect traces supplies a noncontextual table at each noise level. At full signal, the strict violation and soundness together force a genuinely separating certificate.",
+    "preparer": "site-publication-d9c534df61a55613256e4a9261efa15d155195ab",
+    "reviewer": "site-review-ENQL3ursqGy_tQCDvDPG31iOGormjWvOOdhukSDQcgs",
+    "source_sha256": "d76c284406572243b0efd05eb15b92dfae70c04a021740ce3151c49320d7279f",
+    "target_digest": "e26f660002b7fdba7c0cf3f63d99eeb0cc80874ae0313defc1304062cd720407"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yujie Zhang",
+      "Yìlè Yı̄ng",
+      "David Schmid"
+    ],
+    "locator": "Printed and PDF page ten, Section Four dot Three, Example Four and the paragraph immediately before Conjecture One.",
+    "path": "README.md",
+    "prior_credit": "Zhang, Yīng and Schmid exhibit five rotated preparations and one inequality for the full nonclassical portion of the pentagonal family in Example Four. They report numerical checks with pure preparations for the symmetric planar and Platonic solid measurements. The same authors give the operator characterization of classicality and the semidefinite program for the white-noise threshold. Trureturing proves Conjecture One on finite certification for each individual measurement.",
+    "revision": "d9c534df61a55613256e4a9261efa15d155195ab",
+    "sha256": "d76c284406572243b0efd05eb15b92dfae70c04a021740ce3151c49320d7279f"
+  },
+  "source_digest": "d76c284406572243b0efd05eb15b92dfae70c04a021740ce3151c49320d7279f",
+  "sources": {
+    "README.md": {
+      "sha256": "d76c284406572243b0efd05eb15b92dfae70c04a021740ce3151c49320d7279f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder MatrixOrder\n\ndef wishpool_target_prop : Prop :=\n  ∀ d m : ℕ, 0 < d → 0 < m →\n    let Operator := Matrix (Fin d) (Fin d) ℂ\n    let isDensity : Operator → Prop := fun ρ =>\n      Matrix.PosSemidef ρ ∧ Matrix.trace ρ = 1\n    let born : Operator → Operator → ℝ := fun ρ E =>\n      (Matrix.trace (ρ * E)).re\n    let noncontextualTable := fun (ι : Type) (ρ : ι → Operator)\n        (E : Fin m → Operator) (p : ι → Fin m → ℝ) =>\n      ∃ (Λ : Type) (μ : ι → Λ → ℝ) (ξ : Λ → Fin m → ℝ),\n        (∀ a l, 0 ≤ μ a l) ∧\n        (∀ a, HasSum (μ a) 1) ∧\n        (∀ l, (∀ b, 0 ≤ ξ l b) ∧ (∑ b, ξ l b) = 1 ∧\n          ∀ β : Fin m → ℝ,\n            (∑ b, (β b : ℂ) • E b) = 0 → (∑ b, β b * ξ l b) = 0) ∧\n        (∀ l (s : Finset ι) (α : ι → ℝ),\n          (∑ a ∈ s, (α a : ℂ) • ρ a) = 0 → (∑ a ∈ s, α a * μ a l) = 0) ∧\n        ∀ a b, HasSum (fun l => ξ l b * μ a l) (p a b)\n    let isClassical : (Fin m → Operator) → Prop := fun E =>\n      noncontextualTable {ρ : Operator // isDensity ρ}\n        (fun ρ => ρ.val) E (fun ρ b => born ρ.val (E b))\n    ∀ M : Fin m → Operator,\n      (∀ b, Matrix.PosSemidef (M b)) → (∑ b, M b) = 1 → ¬ isClassical M →\n      ∃ (n : ℕ) (ρ : Fin n → Operator) (w : Fin n → Fin m → ℝ) (c : ℝ),\n        (∀ a, isDensity (ρ a)) ∧\n        ∀ η : ℝ, 0 ≤ η → η ≤ 1 →\n          let noisy : Fin m → Operator := fun b =>\n            (η : ℂ) • M b +\n              ((1 - (η : ℂ)) * (Matrix.trace (M b) / (d : ℂ))) • (1 : Operator)\n          (∀ p : Fin n → Fin m → ℝ, noncontextualTable (Fin n) ρ noisy p →\n            (∑ a, ∑ b, w a b * p a b) ≤ c) ∧\n          (¬ isClassical noisy → c < ∑ a, ∑ b, w a b * born (ρ a) (noisy b))\n",
+    "state": "preparing",
+    "target_digest": "e26f660002b7fdba7c0cf3f63d99eeb0cc80874ae0313defc1304062cd720407"
+  },
+  "target_id": "proposition"
+}
